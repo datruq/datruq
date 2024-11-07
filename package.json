@@ -3,8 +3,7 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
-    "start": "next start",
-    "prod": "next export"
+    "start": "next start"
   },
   "dependencies": {
     "next": "latest",
