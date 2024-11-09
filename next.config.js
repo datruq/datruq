@@ -1,17 +1,17 @@
-/**
- * @type {import('next').NextConfig}
- */
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-    //output: 'export',
-   
-    // Optional: Change links `/me` -> `/me/` and emit `/me.html` -> `/me/index.html`
-    // trailingSlash: true,
-   
-    // Optional: Prevent automatic `/me` -> `/me/`, instead preserve `href`
-    // skipTrailingSlashRedirect: true,
-   
-    // Optional: Change the output directory `out` -> `dist`
-    //distDir: 'docs',
+  // ... other config options ...
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@': __dirname,
+      '@components': __dirname + '/components',
+      '@styles': __dirname + '/styles',
+      '@utils': __dirname + '/utils',
+      '@lib': __dirname + '/lib'
+    }
+    return config
   }
-   
-  module.exports = nextConfig
+}
+
+module.exports = nextConfig
