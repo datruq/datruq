@@ -10,7 +10,7 @@ export default function Home() {
     <div className={styles.container}>
       <Head>
         <title>DaTruQ</title>
-        <link rel="icon" href="../public/goat.ico" />
+        <link rel="icon" type="image/x-icon" href="/goat.ico"></link>
       </Head>
 
       <main>
@@ -22,7 +22,7 @@ export default function Home() {
           }}
         />
         <h1 className={styles.title}>
-          Welcome to datruq
+          Welcome to DaTruQ
         </h1>
           
 
