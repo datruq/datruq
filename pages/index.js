@@ -66,7 +66,7 @@ export default function Home() {
           marginBottom: '2rem',
           flexDirection: 'row',
           flexWrap: 'nowrap',
-          '@media (max-width: 768px)': {
+          '@media (maxWidth: 768px)': {
             flexDirection: 'column',
           }
         }}>
