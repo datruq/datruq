@@ -65,18 +65,8 @@ export default function Home() {
           marginBottom: '2rem',
         }}>
           <div onClick={() => router.push('/tenemos-que-hablar')} 
-          className={`${styles.highlight} customRoundButton`}
-          style={{
-            background: '#495e48',
-            borderRadius: '1.5rem',
-            padding: '1.5rem',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.12)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            maxWidth: '420px',
-            width: '100%',
-          }}>
+          className="customBeigeButton"
+          >
             <img
               src="/tenemos-que-hablar.png"
               alt="Tenemos Que Hablar"
@@ -90,13 +80,14 @@ export default function Home() {
             />
           </div>
         </div>
-      <span style={{ display: 'inline-flex', gap: '1rem', marginTop: '1rem' }}>
-        <button
-          className={`${styles.highlight} customRoundButton`}
-        >
-          click me
+        <span style={{ display: 'inline-flex', gap: '1rem', marginTop: '1rem' }}>
+          <button
+            className={`${styles.highlight} customRoundButton`}
+            onClick={() => router.push('https://www.youtube.com/@tenemosquehablar_co')}
+          >
+          <img src="/youtube.svg" alt="Youtube" className={styles.logo} style={{ marginRight: '0.5rem' }} />
+          Youtube channel
         </button>
-        {/*<button className={`${styles.highlight} customRoundButton`}>new project 2</button> */}
       </span>
       <br></br>
       <Footer />
@@ -124,6 +115,28 @@ export default function Home() {
             Bitstream Vera Sans Mono,
             Courier New,
             monospace;
+        }
+        .customBeigeButton {
+          background: #495e48;
+          border-radius: 1.5rem;
+          padding: 1.5rem;
+          box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          max-width: 420px;
+          width: 100%;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+        .customBeigeButton:hover {
+          transform: translateY(-2px);
+          box-shadow:
+            0 0 16px 4px rgb(225, 245, 220),
+            0 0 32px 8px rgba(225, 245, 220, 0.5),
+            0 0 64px 16px rgba(225, 245, 220, 0.2),
+            0 0 2px 1px #f5f5dc,
+            0 4px 24px rgba(0,0,0,0.12);
         }
         .customRoundButton {
           border: none;
