@@ -62,16 +62,37 @@ export default function Home() {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
+          gap: '2rem',
           marginBottom: '2rem',
+          flexDirection: 'row',
+          flexWrap: 'nowrap',
+          '@media (max-width: 768px)': {
+            flexDirection: 'column',
+          }
         }}>
           <div onClick={() => router.push('/tenemos-que-hablar')} 
-          className="customBeigeButton"
+          className="customGreenCard"
           >
             <img
               src="/tenemos-que-hablar.png"
               alt="Tenemos Que Hablar"
               style={{
-                maxWidth: '320px',
+                maxWidth: '200px',
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                borderRadius: '1rem',
+              }}
+            />
+          </div>
+          <div onClick={() => router.push('/cruce-app')} 
+          className="customBrownCard"
+          >
+            <img
+              src="/cruce.png"
+              alt="Cruce App"
+              style={{
+                maxWidth: '200px',
                 width: '100%',
                 height: 'auto',
                 display: 'block',
@@ -116,27 +137,47 @@ export default function Home() {
             Courier New,
             monospace;
         }
-        .customBeigeButton {
+        .customGreenCard {
           background: #495e48;
           border-radius: 1.5rem;
-          padding: 1.5rem;
+          padding: 1.2rem;
           box-shadow: 0 4px 24px rgba(0,0,0,0.12);
           display: flex;
           justify-content: center;
           align-items: center;
-          max-width: 420px;
+          max-width: 260px;
           width: 100%;
           cursor: pointer;
           transition: all 0.3s ease;
         }
-        .customBeigeButton:hover {
+        .customGreenCard:hover {
           transform: translateY(-2px);
           box-shadow:
             0 0 16px 4px rgb(225, 245, 220),
             0 0 32px 8px rgba(225, 245, 220, 0.5),
-            0 0 64px 16px rgba(225, 245, 220, 0.2),
-            0 0 2px 1px #f5f5dc,
-            0 4px 24px rgba(0,0,0,0.12);
+            0 0 2px 1px #fff, /* subtle white core for saber effect */
+            0 2px 8px rgba(0,0,0,0.12);
+        }
+        .customBrownCard {
+          background:rgb(100, 80, 26);
+          border-radius: 1.5rem;
+          padding: 1.2rem;
+          box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          max-width: 260px;
+          width: 100%;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+        .customBrownCard:hover {
+          transform: translateY(-2px);
+          box-shadow:
+            0 0 16px 4px rgb(245, 245, 220),
+            0 0 32px 8px rgba(245, 245, 220, 0.5),
+            0 0 2px 1px #fff, /* subtle white core for saber effect */
+            0 2px 8px rgba(0,0,0,0.12);
         }
         .customRoundButton {
           border: none;
