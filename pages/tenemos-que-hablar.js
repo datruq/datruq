@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import Footer from '../components/Footer';
 import styles from '../styles/Home.module.css';
+import { useRouter } from 'next/router';
 
 export default function TenemosQueHablar() {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -24,6 +26,35 @@ export default function TenemosQueHablar() {
 
   return (
     <div>
+      <div 
+        onClick={() => router.push('/')}
+        style={{
+          position: 'fixed',
+          top: '1rem',
+          left: '1rem',
+          width: '50px',
+          height: '50px',
+          borderRadius: '50%',
+          overflow: 'hidden',
+          cursor: 'pointer',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
+          transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+          zIndex: 1000,
+          background: '#f5f5dc',
+          padding: '0.5rem',
+        }}
+      >
+        <img
+          src="/goat.ico"
+          alt="Home"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+          }}
+        />
+      </div>
+
       <main>
         <div style={{
           minHeight: '100vh',
@@ -117,6 +148,14 @@ export default function TenemosQueHablar() {
           transform: translateY(-5px);
           box-shadow: 0 8px 24px rgba(0,0,0,0.2);
         }
+        div[style*="position: fixed"]:hover {
+          transform: scale(1.1);
+          box-shadow: 
+            0 0 16px 4px rgb(225, 245, 220),
+            0 0 32px 8px rgba(225, 245, 220, 0.5),
+            0 0 64px 16px rgba(225, 245, 220, 0.2),
+            0 0 2px 1px #f5f5dc;
+        }
       `}</style>
 
       <style jsx global>{`
@@ -143,4 +182,4 @@ export default function TenemosQueHablar() {
       `}</style>
     </div>
   );
-} 
+}

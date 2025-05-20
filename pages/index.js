@@ -83,12 +83,12 @@ export default function Home() {
         <span style={{ display: 'inline-flex', gap: '1rem', marginTop: '1rem' }}>
           <button
             className={`${styles.highlight} customRoundButton`}
-            onClick={() => router.push('https://www.youtube.com/@tenemosquehablar_co')}
+            onClick={() => window.open('https://www.youtube.com/@tenemosquehablar_co', '_blank')}
           >
-          <img src="/youtube.svg" alt="Youtube" className={styles.logo} style={{ marginRight: '0.5rem' }} />
-          Youtube channel
-        </button>
-      </span>
+            <img src="/youtube.svg" alt="Youtube" className={styles.logo} style={{ marginRight: '0.5rem' }} />
+            Youtube channel
+          </button>
+        </span>
       <br></br>
       <Footer />
 
