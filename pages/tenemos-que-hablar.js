@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 export default function TenemosQueHablar() {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -13,10 +14,17 @@ export default function TenemosQueHablar() {
       try {
         const response = await fetch('/api/youtube-videos');
         const data = await response.json();
-        setVideos(data.items);
-        setLoading(false);
+        
+        if (data.error) {
+          setError(data.error);
+          console.error('API Error:', data.error);
+        } else {
+          setVideos(data.items || []);
+        }
       } catch (error) {
         console.error('Error fetching videos:', error);
+        setError('Error al cargar los videos');
+      } finally {
         setLoading(false);
       }
     };
@@ -85,6 +93,36 @@ export default function TenemosQueHablar() {
             </h2>
             {loading ? (
               <div style={{ color: '#f5f5dc' }}>Cargando videos...</div>
+            ) : error ? (
+              <div style={{ color: '#f5f5dc', textAlign: 'center' }}>
+                <p>No se pudieron cargar los videos</p>
+                <p style={{ fontSize: '0.9rem', marginTop: '1rem' }}>
+                  <a 
+                    href="https://www.youtube.com/@tenemosquehablar_co" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    style={{ 
+                      color: '#f5f5dc', 
+                      textDecoration: 'underline',
+                      display: 'inline-block',
+                      padding: '0.5rem 1rem',
+                      border: '1px solid #f5f5dc',
+                      borderRadius: '0.5rem',
+                      transition: 'all 0.3s ease',
+                    }}
+                    onMouseOver={(e) => {
+                      e.currentTarget.style.background = '#f5f5dc';
+                      e.currentTarget.style.color = '#495e48';
+                    }}
+                    onMouseOut={(e) => {
+                      e.currentTarget.style.background = 'transparent';
+                      e.currentTarget.style.color = '#f5f5dc';
+                    }}
+                  >
+                    Ver canal en YouTube
+                  </a>
+                </p>
+              </div>
             ) : videos && videos.length > 0 ? (
               <div style={{
                 display: 'grid',
@@ -136,7 +174,35 @@ export default function TenemosQueHablar() {
                 ))}
               </div>
             ) : (
-              <div style={{ color: '#f5f5dc' }}>No se encontraron videos</div>
+              <div style={{ color: '#f5f5dc', textAlign: 'center' }}>
+                <p>No se encontraron videos</p>
+                <p style={{ fontSize: '0.9rem', marginTop: '1rem' }}>
+                  <a 
+                    href="https://www.youtube.com/@tenemosquehablar_co" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    style={{ 
+                      color: '#f5f5dc', 
+                      textDecoration: 'underline',
+                      display: 'inline-block',
+                      padding: '0.5rem 1rem',
+                      border: '1px solid #f5f5dc',
+                      borderRadius: '0.5rem',
+                      transition: 'all 0.3s ease',
+                    }}
+                    onMouseOver={(e) => {
+                      e.currentTarget.style.background = '#f5f5dc';
+                      e.currentTarget.style.color = '#495e48';
+                    }}
+                    onMouseOut={(e) => {
+                      e.currentTarget.style.background = 'transparent';
+                      e.currentTarget.style.color = '#f5f5dc';
+                    }}
+                  >
+                    Ver canal en YouTube
+                  </a>
+                </p>
+              </div>
             )}
           </div>
         </div>
