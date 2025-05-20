@@ -10,7 +10,7 @@ export default function Footer() {
           rel="noopener noreferrer"
         >
           Powered by{' '}
-          <img src="/x.svg" alt="X" className={styles.logo} />
+          <img src="/goat.ico" alt="X" className={styles.logo} />
         </a>
       </footer>
       <style jsx>{`

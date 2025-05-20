@@ -124,25 +124,26 @@ export default function TenemosQueHablar() {
                 </p>
               </div>
             ) : videos && videos.length > 0 ? (
-              <div style={{
+              <div className="video-grid-container" style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gridTemplateColumns: 'repeat(3, 1fr)',
                 gap: '2rem',
                 width: '100%',
                 maxWidth: '1200px',
+                padding: '0 2rem',
               }}>
                 {videos.map((video) => (
                   <div
                     key={video.id.videoId}
-                    className={styles.videoCard}
-                    onClick={() => window.open(`https://www.youtube.com/watch?v=${video.id.videoId}`, '_blank')}
                     style={{
                       background: '#f5f5dc',
                       borderRadius: '1rem',
                       overflow: 'hidden',
                       cursor: 'pointer',
                       transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+                      width: '100%',
                     }}
+                    onClick={() => window.open(`https://www.youtube.com/watch?v=${video.id.videoId}`, '_blank')}
                   >
                     <img
                       src={video.snippet.thumbnails.high.url}
@@ -244,6 +245,24 @@ export default function TenemosQueHablar() {
         }
         * {
           box-sizing: border-box;
+        }
+
+        .video-grid-container {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem;
+          width: 100%;
+          max-width: 1200px;
+          padding: 0 2rem;
+        }
+
+        /* Small screens (mobile) */
+        @media (max-width: 768px) {
+          .video-grid-container {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+            padding: 0 1rem !important;
+          }
         }
       `}</style>
     </div>
