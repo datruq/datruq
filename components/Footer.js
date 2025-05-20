@@ -31,14 +31,6 @@ export default function Footer() {
           align-items: center;
           text-decoration: none;
           color: inherit;
-          font-family:
-            Monaco,
-            Lucida Console,
-            Liberation Mono,
-            DejaVu Sans Mono,
-            Bitstream Vera Sans Mono,
-            Courier New,
-            monospace;
         }
       `}</style>
     </>

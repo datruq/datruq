@@ -91,7 +91,6 @@
 }
 
 .emphasis {
-  font-style: italic;
   color: #4a90e2;
   transition: color 0.3s ease;
 }

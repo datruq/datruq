@@ -54,7 +54,7 @@ export default function TenemosQueHablar() {
             </h2>
             {loading ? (
               <div style={{ color: '#f5f5dc' }}>Cargando videos...</div>
-            ) : (
+            ) : videos && videos.length > 0 ? (
               <div style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -104,6 +104,8 @@ export default function TenemosQueHablar() {
                   </div>
                 ))}
               </div>
+            ) : (
+              <div style={{ color: '#f5f5dc' }}>No se encontraron videos</div>
             )}
           </div>
         </div>
@@ -114,6 +116,29 @@ export default function TenemosQueHablar() {
         .videoCard:hover {
           transform: translateY(-5px);
           box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+      `}</style>
+
+      <style jsx global>{`
+        html,
+        body {
+          padding: 0;
+          margin: 0;
+          font-family:
+            -apple-system,
+            BlinkMacSystemFont,
+            Segoe UI,
+            Roboto,
+            Oxygen,
+            Ubuntu,
+            Cantarell,
+            Fira Sans,
+            Droid Sans,
+            Helvetica Neue,
+            sans-serif;
+        }
+        * {
+          box-sizing: border-box;
         }
       `}</style>
     </div>
