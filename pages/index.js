@@ -2,11 +2,13 @@ import Head from 'next/head';
 import Script from 'next/script';
 import styles from '../styles/Home.module.css';
 import { useRef } from "react";
-import { ConfettiRef } from "@/components/ui/confetti";
 import Confetti from "@/components/ui/confetti";
+import { useRouter } from 'next/router';
+import Footer from '../components/Footer';
 
 export default function Home() {
   const confettiRef = useRef(null);
+  const router = useRouter();
   return (
     <div className={styles.container}>
       <Head>
@@ -48,8 +50,6 @@ export default function Home() {
         <h1 className={styles.title}>
           Welcome to DaTruQ
         </h1>
-          
-
         <p className={styles.bio}>
           Hi, I am a <span className={styles.highlight}>software engineer</span> with{' '}
           <span className={styles.experience}>12+ years</span> of experience in the field.
@@ -58,17 +58,48 @@ export default function Home() {
           <span className={styles.java}>Java ☕️</span> programming language.
         </p>
       </main>
-
-      <footer>
-        <a
-          href="https://www.x.com/datruq"
-          target="_blank"
-          rel="noopener noreferrer"
+      <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          marginBottom: '2rem',
+        }}>
+          <div onClick={() => router.push('/tenemos-que-hablar')} 
+          className={`${styles.highlight} customRoundButton`}
+          style={{
+            background: '#495e48',
+            borderRadius: '1.5rem',
+            padding: '1.5rem',
+            boxShadow: '0 4px 24px rgba(0,0,0,0.12)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            maxWidth: '420px',
+            width: '100%',
+          }}>
+            <img
+              src="/tenemos-que-hablar.png"
+              alt="Tenemos Que Hablar"
+              style={{
+                maxWidth: '320px',
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                borderRadius: '1rem',
+              }}
+            />
+          </div>
+        </div>
+      <span style={{ display: 'inline-flex', gap: '1rem', marginTop: '1rem' }}>
+        <button
+          className={`${styles.highlight} customRoundButton`}
         >
-          Powered by{' '}
-          <img src="/x.svg" alt="X" className={styles.logo} />
-        </a>
-      </footer>
+          click me
+        </button>
+        {/*<button className={`${styles.highlight} customRoundButton`}>new project 2</button> */}
+      </span>
+      <br></br>
+      <Footer />
 
       <style jsx>{`
         main {
@@ -78,24 +109,6 @@ export default function Home() {
           flex-direction: column;
           justify-content: center;
           align-items: center;
-        }
-        footer {
-          width: 100%;
-          height: 100px;
-          border-top: 1px solid #eaeaea;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-        footer img {
-          margin-left: 0.5rem;
-        }
-        footer a {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          text-decoration: none;
-          color: inherit;
         }
         code {
           background: #fafafa;
@@ -111,6 +124,25 @@ export default function Home() {
             Bitstream Vera Sans Mono,
             Courier New,
             monospace;
+        }
+        .customRoundButton {
+          border: none;
+          border-radius: 2rem;
+          padding: 0.75em 2.5em;
+          font-size: 1.2rem;
+          cursor: pointer;
+          transition: background 0.2s;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .customRoundButton:hover {
+          box-shadow:
+            0 0 16px 4px #7bdba3, /* strong dark green outer glow */
+            0 0 32px 8px #064e3b88, /* softer, larger green glow */
+            0 0 2px 1px #fff, /* subtle white core for saber effect */
+            0 2px 8px rgba(0,0,0,0.08); /* original shadow for depth */
         }
       `}</style>
 
