@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import Footer from '../components/Footer';
-import styles from '../styles/Home.module.css';
+import Footer from '@/components/Footer';
+import styles from '@/styles/Home.module.css';
 import { useRouter } from 'next/router';
 
 export default function TenemosQueHablar() {
@@ -257,7 +257,7 @@ export default function TenemosQueHablar() {
         }
 
         /* Small screens (mobile) */
-        @media (max-width: 768px) {
+        @media (maxWidth: 768px) {
           .video-grid-container {
             grid-template-columns: 1fr !important;
             gap: 1rem !important;

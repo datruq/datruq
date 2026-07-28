@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import { useState } from 'react';
-import styles from '../styles/CruceApp.module.css';
+import styles from '@/styles/CruceApp.module.css';
 import { useRouter } from 'next/router';
 
 export default function CruceApp() {

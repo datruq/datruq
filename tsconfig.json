@@ -40,7 +40,7 @@
   "include": [
     "**/*.ts",
     "**/*.tsx"
-  ],
+, "pages/portfolio/portfolio.js", "pages/portfolio/page.js"  ],
   "exclude": [
     "node_modules"
   ]
