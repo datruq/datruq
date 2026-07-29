@@ -605,8 +605,13 @@ export default function Home() {
           </Reveal>
           <div className={styles.signature}>
             <svg viewBox="0 0 160 60" fill="none" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-              <path d="M8 40 q 12 -26 20 -4 q 6 16 14 0 q 8 -18 16 -2 q 6 12 16 -2 q 10 -16 18 0 q 8 14 20 -2 q 10 -14 20 2 q 8 12 20 0" />
-              <path d="M12 52 q 60 -10 136 -4" stroke="#E07A5F" />
+              <path d="M10 50 L10 32 A17 17 0 0 1 44 32 L44 50 Z" fill="#3D5A40" stroke="none" />
+              <circle cx="20" cy="24" r="13" fill="#E07A5F" stroke="none" />
+              <rect x="50" y="28" width="20" height="20" rx="4" fill="#9B8AA6" stroke="none" transform="rotate(-8 60 38)" />
+              <path d="M78 50 A13 13 0 0 1 104 50 Z" fill="#E9C46A" stroke="none" />
+              <path d="M112 20 Q 122 10 132 18 T 152 16" stroke="#FDF8F3" strokeWidth="3.5" />
+              <circle cx="145" cy="40" r="4" fill="#E9C46A" stroke="none" />
+              <path d="M12 56 q 60 -8 136 -4" stroke="#E07A5F" />
             </svg>
             <p className={styles.finePrint}>
               © {new Date().getFullYear()} datruq · set in fraunces &amp; inter · no trackers beyond gtm
