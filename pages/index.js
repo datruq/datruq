@@ -29,49 +29,39 @@ function Reveal({ children, className = '', left = false, as: Tag = 'div', style
 
 const CALLOUTS = [
   {
-    title: 'Scan & join',
-    body: 'The customer scans a flyer QR, fills a tiny form, and taps "Add to Wallet". One HTTPS POST creates the member, the card, and the first pass — no app store in the way.',
+    title: 'Stable ordering',
+    body: 'Explicit version tie-breaks make reporting queries deterministic, including restated records.',
   },
   {
-    title: 'Append-only ledger',
-    body: 'Every stamp or point is an event in Postgres, never an update. Balances are projections, which made refunds, audits, and "wait, I had 8 stamps" questions trivial to answer.',
+    title: 'Quality gate',
+    body: 'Configurable checks reject bad data in the CLI and dump runner. Negative tests verify rejection.',
   },
   {
-    title: 'Pass update service',
-    body: 'A worker reads new events, regenerates the signed .pkpass or Google Wallet object, and invalidates the old one. Idempotent by design, because retries happen.',
+    title: 'Compare & verify',
+    body: 'A keyed diff explains changes. SHA-256 hashes matched across staging runs and a local run through an SSM tunnel.',
   },
   {
-    title: 'Push, for free',
-    body: 'APNs and Google Pay push the update to the lock screen themselves. Zero notification infrastructure on my side — the wallet platforms do the delivering.',
+    title: 'Test the tests',
+    body: 'Mutation testing checks that broken compare and gate logic actually fails the tests. Live ClickHouse fixtures cover integration.',
   },
 ];
 
 const NOTES = [
   {
     featured: true,
-    date: 'Jul 2026',
-    title: 'What wallet passes taught me about eventual consistency',
-    teaser: 'Your customer\u2019s lock screen is a read replica you don\u2019t control. Designing Pointos around that fact changed how I think about every distributed system.',
+    date: 'Nov 2026 · reporting',
+    title: 'Re-runs you can prove',
+    teaser: 'Stable ordering, keyed diffs, and matching SHA-256 hashes across local and ECS runs.',
   },
   {
-    date: 'Jun 2026',
-    title: 'Stripe webhooks will retry at the worst possible time',
-    teaser: 'Idempotency keys, or it didn\u2019t happen.',
+    date: 'Nov 2026 · testing',
+    title: 'Break it on purpose',
+    teaser: 'Mutation testing exposed a weak assertion. Strengthened it, then verified bad data fails the gate.',
   },
   {
-    date: 'May 2026',
-    title: 'Java in 2026: still my first choice for boring reliability',
-    teaser: 'Twelve years in, boring is the nicest thing I can say about a runtime.',
-  },
-  {
-    date: 'Apr 2026',
-    title: 'Push notifications are a distributed systems problem',
-    teaser: 'Delivery is a rumor, not a guarantee. Plan accordingly.',
-  },
-  {
-    date: 'Mar 2026',
-    title: 'Notes on pricing a SaaS for Latam',
-    teaser: 'MXN 350 was not a random number.',
+    date: 'Nov 2026 · infrastructure',
+    title: 'Clean up the whole tree',
+    teaser: 'Reproduced orphaned SSM tunnel processes. Added regression tests and recursive process cleanup.',
   },
 ];
 
@@ -83,10 +73,10 @@ export default function Home() {
   return (
     <div className={styles.root}>
       <Head>
-        <title>DaTruQ — Backend Engineer</title>
+        <title>DaTruQ — Senior Software Engineer</title>
         <meta
           name="description"
-          content="I build systems that scale — APIs, data pipelines, and infrastructure that just works. Pointos, Kikillo, and other things I've shipped."
+          content="David Trujillo. 14+ years building backend systems. Nuvve energy data, reproducible reporting, and products of my own."
         />
         <link rel="icon" type="image/x-icon" href="/goat.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,19 +86,19 @@ export default function Home() {
           rel="stylesheet"
         />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="DaTruQ — Backend Engineer" />
+        <meta property="og:title" content="DaTruQ — Senior Software Engineer" />
         <meta
           property="og:description"
-          content="I build systems that scale — APIs, data pipelines, and infrastructure that just works."
+          content="Backend systems. Reliable data. 14+ years shipping, from Nuvve energy platforms to products of my own."
         />
         <meta property="og:url" content={SITE_URL} />
         <meta property="og:image" content={`${SITE_URL}/web/goat.png`} />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:site" content="@datruq" />
-        <meta name="twitter:title" content="DaTruQ — Backend Engineer" />
+        <meta name="twitter:title" content="DaTruQ — Senior Software Engineer" />
         <meta
           name="twitter:description"
-          content="I build systems that scale — APIs, data pipelines, and infrastructure that just works."
+          content="Backend systems. Reliable data. 14+ years shipping, from Nuvve energy platforms to products of my own."
         />
         <script
           type="application/ld+json"
@@ -119,7 +109,7 @@ export default function Home() {
               name: 'David Trujillo',
               alternateName: 'DaTruQ',
               url: SITE_URL,
-              jobTitle: 'Backend Engineer',
+              jobTitle: 'Senior Software Engineer',
               sameAs: [
                 'https://x.com/datruq',
                 'https://github.com/datruq',
@@ -157,7 +147,7 @@ export default function Home() {
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
             <Reveal left>
-              <p className={styles.kicker}>David Trujillo · backend engineer</p>
+              <p className={styles.kicker}>David Trujillo · senior software engineer</p>
               <h1 className={styles.heroTitle}>
                 <span className={styles.dropCap}>B</span>ackend
                 <br />
@@ -166,17 +156,16 @@ export default function Home() {
             </Reveal>
             <Reveal left>
               <p className={styles.heroSub}>
-                I build systems that scale — APIs, data pipelines, and infrastructure that just
-                works.
+                Backend systems. Reliable data. From energy platforms to products of my own.
               </p>
               <a href="#work" className={`${styles.squiggleLink} ${styles.heroCta}`}>
                 See my work ↓
               </a>
             </Reveal>
             <Reveal left className={styles.heroMeta}>
-              <span>Java first, TypeScript when it helps</span>
-              <span>12+ years shipping</span>
-              <span>Latam, remote</span>
+              <span>Java · Python · TypeScript</span>
+              <span>14+ years shipping</span>
+              <span>Mexico · remote</span>
             </Reveal>
           </div>
           <Reveal className={styles.heroArt}>
@@ -221,28 +210,20 @@ export default function Home() {
             </Reveal>
             <Reveal className={styles.aboutBody}>
               <p>
-                I&rsquo;m David. For the last twelve years I&rsquo;ve been the person teams call
-                when the thing has to work: payments that reconcile, queues that drain, APIs that
-                answer in milliseconds instead of apologies.
+                I&rsquo;m David. At Nuvve, I build energy platforms, data pipelines, and
+                reporting systems. Outside work, I build products of my own.
               </p>
               <p>
-                I started in Java and never really left — these days it&rsquo;s Spring Boot and
-                Postgres doing the heavy lifting, with Next.js and TypeScript when the work needs
-                a face. I like small teams, clear interfaces, and deleting code.
-              </p>
-              <p>
-                Right now I split my time between consulting and my own products. If something
-                below catches your eye, my inbox is open.
+                I take work from requirements to production: backend, UI, tests, deployment,
+                and monitoring. Coding agents help me build and review; I own the release.
               </p>
               <aside className={styles.currently}>
                 <h3>Currently</h3>
                 <dl>
-                  <dt>reading</dt>
-                  <dd>&ldquo;Designing Data-Intensive Applications&rdquo; — third pass, still finding things</dd>
                   <dt>building</dt>
-                  <dd>Geofenced wallet alerts for Pointos merchants</dd>
-                  <dt>drinking</dt>
-                  <dd>Too much pour-over. Not changing that.</dd>
+                  <dd>Reproducible reports &amp; data quality gates</dd>
+                  <dt>with</dt>
+                  <dd>Claude Code, Codex, Cursor &amp; Gemini</dd>
                 </dl>
               </aside>
               <div className={styles.hobbies}>
@@ -284,13 +265,13 @@ export default function Home() {
             </Reveal>
             <div className={styles.stackGrid}>
               <Reveal className={styles.stackCol}>
-                <h3>Languages</h3>
+                <h3>Backend</h3>
                 {[
-                  ['Java 17', '01'],
-                  ['SQL', '02'],
-                  ['TypeScript', '03'],
-                  ['Kotlin', '04'],
-                  ['Bash, reluctantly', '05'],
+                  ['Java 17 / 21 · Spring Boot', '01'],
+                  ['Python', '02'],
+                  ['TypeScript · Next.js', '03'],
+                  ['REST · WebSockets', '04'],
+                  ['RabbitMQ · Kafka', '05'],
                 ].map(([name, pg]) => (
                   <div className={styles.indexRow} key={name}>
                     <span>{name}</span>
@@ -300,13 +281,13 @@ export default function Home() {
                 ))}
               </Reveal>
               <Reveal className={styles.stackCol}>
-                <h3>Spring ecosystem</h3>
+                <h3>Data</h3>
                 {[
-                  ['Spring Boot & MVC', '06'],
-                  ['Spring Data JPA / Hibernate', '07'],
-                  ['Spring Security', '08'],
-                  ['Spring AMQP / WebSocket', '09'],
-                  ['JUnit & Mockito', '10'],
+                  ['SQL · PostgreSQL · ClickHouse', '06'],
+                  ['Kinesis · Glue · Redshift', '07'],
+                  ['DynamoDB · Redis · InfluxDB', '08'],
+                  ['Deterministic reporting', '09'],
+                  ['Data quality · keyed diffs', '10'],
                 ].map(([name, pg]) => (
                   <div className={styles.indexRow} key={name}>
                     <span>{name}</span>
@@ -316,13 +297,13 @@ export default function Home() {
                 ))}
               </Reveal>
               <Reveal className={styles.stackCol}>
-                <h3>Cloud &amp; data</h3>
+                <h3>Delivery &amp; quality</h3>
                 {[
-                  ['AWS — ECS Fargate, RDS, S3, Cognito', '11'],
-                  ['PostgreSQL & Redshift', '12'],
-                  ['DynamoDB & InfluxDB', '13'],
-                  ['RabbitMQ', '14'],
-                  ['Docker & Bitbucket Pipelines', '15'],
+                  ['AWS · ECS / Fargate · ECR', '11'],
+                  ['Docker · Bitbucket CI/CD', '12'],
+                  ['CloudWatch · SSM', '13'],
+                  ['JUnit · Mockito · mutation tests', '14'],
+                  ['Agent-assisted development', '15'],
                 ].map(([name, pg]) => (
                   <div className={styles.indexRow} key={name}>
                     <span>{name}</span>
@@ -340,29 +321,49 @@ export default function Home() {
           <div className={styles.projects}>
             <Reveal className={styles.projectsHead}>
               <p className={styles.kicker}>Selected work</p>
-              <h2 id="work-heading">Three things I&rsquo;ve shipped lately</h2>
-              <p>
-                Not client galleries — real systems, with real trade-offs. Here&rsquo;s what each
-                one is, and what I learned building it.
-              </p>
+              <h2 id="work-heading">Systems in the wild</h2>
+              <p>Energy data, wallet passes, and payments.</p>
+            </Reveal>
+
+            {/* Nuvve */}
+            <Reveal as="article" className={styles.chapter} style={{ '--accent': '#3D5A40' }}>
+              <div className={styles.chapterBody}>
+                <span className={styles.chapterNum}>01 / Nuvve · energy technology</span>
+                <h3 className={styles.chapterTitle}>From events to evidence</h3>
+                <span className={styles.chapterTag}>Senior Software Engineer · Jun 2020–present</span>
+                <p className={styles.chapterMetric}>500+ / sec</p>
+                <span className={styles.chapterMetricLabel}>RabbitMQ messages processed by a Python service</span>
+                <p className={styles.copy}>
+                  Java/Spring services, a production data warehouse, and reliable Python
+                  consumers. Lately: reproducible utility reports, quality gates, and proof
+                  that local and cloud runs match.
+                </p>
+                <div className={styles.chapterLinks}>
+                  <a className={styles.arrowLink} href="#reporting">Inside the reporting work ↓</a>
+                </div>
+              </div>
+              <figure className={styles.chapterArt}>
+                <div className={styles.pipelineHeading}><span className={styles.liveDot} /> Energy data, in motion</div>
+                <ol className={styles.eventPipeline} aria-label="Data warehouse flow">
+                  <li><span>01</span><div><strong>AMQP events</strong><small>RabbitMQ</small></div></li>
+                  <li><span>02</span><div><strong>Stream &amp; transform</strong><small>Kinesis · Glue · Lambda</small></div></li>
+                  <li><span>03</span><div><strong>Historical analytics</strong><small>Redshift warehouse</small></div></li>
+                </ol>
+                <figcaption>fig. 1 — events become queryable history.</figcaption>
+              </figure>
             </Reveal>
 
             {/* Pointos */}
             <Reveal as="article" className={styles.chapter} style={{ '--accent': '#E07A5F' }}>
               <div className={styles.chapterBody}>
-                <span className={styles.chapterNum}>01 / SaaS · loyalty platform</span>
+                <span className={styles.chapterNum}>02 / SaaS · loyalty platform</span>
                 <h3 className={styles.chapterTitle}>Pointos</h3>
                 <span className={styles.chapterTag}>pointos.club · Next.js, Postgres, APNs &amp; Google Wallet</span>
                 <p className={styles.chapterMetric}>0 apps</p>
                 <span className={styles.chapterMetricLabel}>installed by customers — ever</span>
                 <p className={styles.copy}>
-                  Local businesses in Mexico and Colombia run their loyalty programs on paper
-                  cards that get lost, or apps nobody downloads. I built Pointos so the loyalty
-                  card lives where customers already are: Apple and Google Wallet. Merchants scan,
-                  the backend appends to an event ledger, and the wallet platforms push the update
-                  themselves — which means my infrastructure stays small even as membership grows.
-                  The hardest part wasn&rsquo;t the passes; it was making pricing and onboarding
-                  simple enough that a café owner launches in a day.
+                  Loyalty cards in Apple and Google Wallet. A merchant scans, the backend records
+                  the event, and the pass updates. Built for local businesses in Mexico and Colombia.
                 </p>
                 <div className={styles.chapterLinks}>
                   <a className={styles.arrowLink} href="https://pointos.club/" target="_blank" rel="noopener noreferrer">
@@ -392,24 +393,21 @@ export default function Home() {
                     </marker>
                   </defs>
                 </svg>
-                <figcaption>fig. 1 — scan, append, push. that&rsquo;s the whole loop.</figcaption>
+                <figcaption>fig. 2 — scan, append, push.</figcaption>
               </figure>
             </Reveal>
 
             {/* Kikillo */}
             <Reveal as="article" className={`${styles.chapter} ${styles.chapterFlip}`} style={{ '--accent': '#3D5A40' }}>
               <div className={styles.chapterBody}>
-                <span className={styles.chapterNum}>02 / Consulting · company platform</span>
+                <span className={styles.chapterNum}>03 / Consulting · company platform</span>
                 <h3 className={styles.chapterTitle}>Kikillo</h3>
                 <span className={styles.chapterTag}>kikillo.co · consulting for US-based businesses</span>
                 <p className={styles.chapterMetric}>98%</p>
                 <span className={styles.chapterMetricLabel}>client retention, year over year</span>
                 <p className={styles.copy}>
-                  Kikillo is my consulting LLC — strategy and operations for companies that have
-                  outgrown their spreadsheets. The site itself is deliberately boring: static,
-                  fast, one contact form. The interesting backend work happens off-stage —
-                  pipeline dashboards and reporting tooling I build for clients once we start.
-                  If I did it again I&rsquo;d launch with half the pages; nobody reads page two.
+                  My consulting LLC for US-based businesses. A fast site and one contact form
+                  up front; custom dashboards and reporting tools behind the scenes.
                 </p>
                 <div className={styles.chapterLinks}>
                   <a className={styles.arrowLink} href="https://kikillo.co/" target="_blank" rel="noopener noreferrer">
@@ -437,24 +435,21 @@ export default function Home() {
                     </marker>
                   </defs>
                 </svg>
-                <figcaption>fig. 2 — boring on purpose. boring converts.</figcaption>
+                <figcaption>fig. 3 — one form, a direct conversation.</figcaption>
               </figure>
             </Reveal>
 
             {/* Victoria */}
             <Reveal as="article" className={styles.chapter} style={{ '--accent': '#9B8AA6' }}>
               <div className={styles.chapterBody}>
-                <span className={styles.chapterNum}>03 / Personal · payments</span>
+                <span className={styles.chapterNum}>04 / Personal · payments</span>
                 <h3 className={styles.chapterTitle}>Victoria&rsquo;s list</h3>
                 <span className={styles.chapterTag}>victoria.datruq.co · Next.js + Stripe Checkout</span>
                 <p className={styles.chapterMetric}>1 checkout</p>
                 <span className={styles.chapterMetricLabel}>any card, any country, zero accounts</span>
                 <p className={styles.copy}>
-                  For my daughter&rsquo;s baby shower I didn&rsquo;t want a registry locked to one
-                  store or one country — family is spread out. So I built a small gift list where
-                  each item is a symbolic amount and Stripe handles the rest: any card, any
-                  currency, no sign-up. Webhooks mark gifts as funded and send the thank-you. A
-                  weekend project, but webhook idempotency still mattered — aunties double-click.
+                  A gift registry for my daughter, built for family across borders. Stripe handles
+                  checkout; idempotent webhooks mark gifts as funded and send the thank-you.
                 </p>
                 <div className={styles.chapterLinks}>
                   <a className={styles.arrowLink} href="https://victoria.datruq.co/" target="_blank" rel="noopener noreferrer">
@@ -485,76 +480,67 @@ export default function Home() {
                     </marker>
                   </defs>
                 </svg>
-                <figcaption>fig. 3 — gifts in, gratitude out.</figcaption>
+                <figcaption>fig. 4 — gifts in, gratitude out.</figcaption>
               </figure>
             </Reveal>
           </div>
         </section>
 
         {/* ============ SPOTLIGHT ============ */}
-        <section className={styles.spotlight} aria-labelledby="spotlight-heading">
+        <section className={styles.spotlight} id="reporting" aria-labelledby="spotlight-heading">
           <div className={styles.wrap}>
             <Reveal>
-              <p className={styles.kicker}>System design spotlight</p>
-              <h2 id="spotlight-heading">How a stamp gets from a café counter to a lock screen</h2>
+              <p className={styles.kicker}>Nuvve · reporting reliability</p>
+              <h2 id="spotlight-heading">Same data. Same report.</h2>
               <p className={styles.spotlightSub}>
-                The Pointos write path, drawn honestly. Tap a number to see why each piece exists.
+                Monthly utility reports, reproducible and auditable.
               </p>
             </Reveal>
             <Reveal className={styles.diagram}>
-              <svg viewBox="0 0 900 320" fill="none" stroke="#FDF8F3" strokeWidth="2.5" strokeLinecap="round" role="img" aria-label="Pointos write-path architecture diagram">
-                <rect x="24" y="120" width="130" height="90" rx="12" />
-                <path d="M44 148 h 50 M44 168 h 70 M44 188 h 36" />
-                <text x="89" y="240" textAnchor="middle" fontSize="13" fill="#FDF8F3" stroke="none" fontFamily="JetBrains Mono, monospace">merchant scan</text>
-                <circle cx="150" cy="112" r="14" fill="#E9C46A" stroke="none" />
-                <text x="150" y="117" textAnchor="middle" fontSize="13" fill="#2B2D42" stroke="none" fontFamily="JetBrains Mono, monospace" fontWeight="700">1</text>
-
-                <path d="M158 162 q 40 -10 80 0" markerEnd="url(#arrW)" />
-                <rect x="242" y="122" width="140" height="86" rx="12" />
-                <path d="M262 150 h 90 M262 172 h 66" />
-                <text x="312" y="240" textAnchor="middle" fontSize="13" fill="#FDF8F3" stroke="none" fontFamily="JetBrains Mono, monospace">next.js api</text>
-
-                <path d="M386 150 q 30 -46 74 -56" markerEnd="url(#arrW)" />
-                <ellipse cx="520" cy="72" rx="70" ry="30" />
-                <text x="520" y="77" textAnchor="middle" fontSize="13" fill="#FDF8F3" stroke="none" fontFamily="JetBrains Mono, monospace">event ledger</text>
-                <circle cx="452" cy="102" r="14" fill="#E9C46A" stroke="none" />
-                <text x="452" y="107" textAnchor="middle" fontSize="13" fill="#2B2D42" stroke="none" fontFamily="JetBrains Mono, monospace" fontWeight="700">2</text>
-
-                <path d="M386 182 q 40 26 86 18" strokeDasharray="7 7" markerEnd="url(#arrW)" />
-                <rect x="480" y="164" width="140" height="76" rx="12" />
-                <path d="M500 190 h 86 M500 210 h 60" />
-                <text x="550" y="268" textAnchor="middle" fontSize="13" fill="#FDF8F3" stroke="none" fontFamily="JetBrains Mono, monospace">pass service</text>
-                <circle cx="618" cy="156" r="14" fill="#E9C46A" stroke="none" />
-                <text x="618" y="161" textAnchor="middle" fontSize="13" fill="#2B2D42" stroke="none" fontFamily="JetBrains Mono, monospace" fontWeight="700">3</text>
-
-                <path d="M624 190 q 50 -20 90 -44" strokeDasharray="7 7" markerEnd="url(#arrW)" />
-                <rect x="722" y="96" width="120" height="110" rx="18" />
-                <path d="M742 128 h 80 M742 150 h 56 M742 172 h 68" />
-                <text x="782" y="236" textAnchor="middle" fontSize="13" fill="#FDF8F3" stroke="none" fontFamily="JetBrains Mono, monospace">apns / google</text>
-                <circle cx="838" cy="88" r="14" fill="#E9C46A" stroke="none" />
-                <text x="838" y="93" textAnchor="middle" fontSize="13" fill="#2B2D42" stroke="none" fontFamily="JetBrains Mono, monospace" fontWeight="700">4</text>
-
-                <path d="M60 290 q 180 -20 380 0 q 200 20 400 -4" stroke="#E9C46A" strokeWidth="3" />
-                <defs>
-                  <marker id="arrW" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-                    <path d="M0 0 L9 4.5 L0 9" fill="none" stroke="#FDF8F3" strokeWidth="2" />
-                  </marker>
-                </defs>
-              </svg>
+              <figure className={styles.reportingFigure} aria-label="Reporting verification: deterministic ClickHouse queries pass a data quality gate before export. Local and ECS outputs are compared with SHA-256. Mutation tests verify the checks.">
+                <div className={styles.diagramEyebrow}>01 — make the output repeatable</div>
+                <ol className={styles.reportFlow}>
+                  <li className={openCallout === 0 ? styles.activeStep : ''}>
+                    <span className={styles.stepNumber}>1</span>
+                    <strong>ClickHouse</strong><small>Stable version ordering</small>
+                  </li>
+                  <li className={openCallout === 1 ? styles.activeStep : ''}>
+                    <span className={styles.stepNumber}>2</span>
+                    <strong>Quality gate</strong><small>Reject invalid data</small>
+                  </li>
+                  <li className={openCallout === 2 ? styles.activeStep : ''}>
+                    <span className={styles.stepNumber}>3</span>
+                    <strong>Report export</strong><small>Keyed diff + SHA-256</small>
+                  </li>
+                </ol>
+                <div className={styles.diagramEyebrow}>02 — prove it across environments</div>
+                <div className={`${styles.hashProof} ${openCallout === 2 ? styles.activeProof : ''}`}>
+                  <div><span>Local · SSM tunnel</span><strong>SHA-256</strong></div>
+                  <div className={styles.hashEquals}><span aria-hidden="true">=</span><small>matched</small></div>
+                  <div><span>AWS ECS · staging</span><strong>SHA-256</strong></div>
+                </div>
+                <figcaption className={openCallout === 3 ? styles.activeTest : ''}>
+                  <span className={styles.stepNumber}>4</span>
+                  Mutation tests + live ClickHouse fixtures verify the checks.
+                </figcaption>
+              </figure>
             </Reveal>
             <Reveal className={styles.callouts}>
               {CALLOUTS.map((c, i) => (
-                <button
-                  key={c.title}
-                  type="button"
-                  className={`${styles.callout} ${openCallout === i ? styles.calloutOpen : ''}`}
-                  onClick={() => setOpenCallout(openCallout === i ? -1 : i)}
-                  aria-expanded={openCallout === i}
-                >
-                  <span className={styles.calloutNum}>{i + 1}</span>
-                  <span className={styles.calloutTitle}>{c.title}</span>
-                  {openCallout === i && <p className={styles.calloutBody}>{c.body}</p>}
-                </button>
+                <div className={`${styles.callout} ${openCallout === i ? styles.calloutOpen : ''}`} key={c.title}>
+                  <button
+                    type="button"
+                    className={styles.calloutToggle}
+                    onClick={() => setOpenCallout(openCallout === i ? -1 : i)}
+                    aria-expanded={openCallout === i}
+                    aria-controls={`report-detail-${i}`}
+                  >
+                    <span className={styles.calloutNum}>{i + 1}</span>
+                    <span className={styles.calloutTitle}>{c.title}</span>
+                    <span className={styles.calloutSymbol} aria-hidden="true">{openCallout === i ? '−' : '+'}</span>
+                  </button>
+                  <p id={`report-detail-${i}`} hidden={openCallout !== i} className={styles.calloutBody}>{c.body}</p>
+                </div>
               ))}
             </Reveal>
           </div>
@@ -564,8 +550,8 @@ export default function Home() {
         <section className={styles.wrap} aria-labelledby="notes-heading">
           <div className={styles.notes}>
             <Reveal>
-              <p className={styles.kicker}>Field notes</p>
-              <h2 id="notes-heading">Things I wrote down so you don&rsquo;t have to learn them the hard way</h2>
+              <p className={styles.kicker}>Latest work · November 2026</p>
+              <h2 id="notes-heading">Reliability, in practice</h2>
             </Reveal>
             <div className={styles.notesGrid}>
               {NOTES.map((n) => (
