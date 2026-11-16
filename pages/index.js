@@ -73,7 +73,7 @@ export default function Home() {
               sameAs: [
                 'https://x.com/datruq',
                 'https://github.com/datruq',
-                'https://www.linkedin.com/in/david-trujillo-1ab66379/',
+                'https://www.linkedin.com/in/datruq/',
               ],
             }),
           }}
@@ -569,7 +569,7 @@ export default function Home() {
             <ul>
               <li><a href="https://github.com/datruq" target="_blank" rel="noopener noreferrer">github</a></li>
               <li><a href="https://x.com/datruq" target="_blank" rel="noopener noreferrer">x / twitter</a></li>
-              <li><a href="https://www.linkedin.com/in/david-trujillo-1ab66379/" target="_blank" rel="noopener noreferrer">linkedin</a></li>
+              <li><a href="https://www.linkedin.com/in/datruq/" target="_blank" rel="noopener noreferrer">linkedin</a></li>
               <li><a href={`${SITE_URL}/feed.xml`}>rss</a></li>
             </ul>
           </Reveal>
